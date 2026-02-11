@@ -2,9 +2,28 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import { FilterButtons, type TypeFilter } from './components/FilterButton'
+
+export interface Itodo {
+  id: string,
+  name: string,
+  completed: boolean
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [todo, setTodo] = useState<Itodo[]>([])
+  const [filter, setfilter] = useState<TypeFilter>("all")
+
+
+
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const newTodo = {
+      ...FormData,
+      id: Date.now()
+    }as Itodo
+    setTodo((old) => [...old, newTodo])
+  }
 
   return (
     <>
@@ -24,17 +43,9 @@ function App() {
       </div>
       
       {/* Кнопки фильтрации */}
-      <div className="filter-buttons">
-        <button className="btn btn-filter active">
-          Все
-        </button>
-        <button className="btn btn-filter">
-          Активные
-        </button>
-        <button className="btn btn-filter">
-          Завершённые
-        </button>
-      </div>
+    <FilterButtons 
+    currentFilter={filter}
+    onFilterChange={setfilter} />
       
       {/* Список задач */}
       <ul className="todo-list">
