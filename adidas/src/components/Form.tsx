@@ -5,6 +5,11 @@ export type TCategory = "food" | "transport" | "fun" | ""
 
 export interface  IFormData  extends Omit<Itodo, "id"> { }
 
+export const initialFormData = {
+    name: "",
+    complited: false
+}as IFormData
+
 interface IFormProps {
     formData: IFormData,
     setFormData: Dispatch<SetStateAction<IFormData>>,

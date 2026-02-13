@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 import { FilterButtons, type TypeFilter } from './components/FilterButton'
+import { IFormData, initialFormData } from './components/Form'
 
 export interface Itodo {
   id: string,
@@ -11,13 +12,20 @@ export interface Itodo {
 }
 
 function App() {
-  const [todo, setTodo] = useState<Itodo[]>([])
+  const [todos, setTodos] = useState<Itodo[]>(() => {
+  const saved = localStorage.getItem("todos")
+  return saved ? JSON.parse(saved): []})
   const [filter, setfilter] = useState<TypeFilter>("all")
-
-
+  const [formData, setFormData] = useState<IFormData>(initialFormData)
+  
+})  
+  useEffect(() => {
+    localStorage.setItem('todos',JSON.stringify(todos));
+  },[todos]);
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (formData.name.trim() === "") return
     const newTodo = {
       ...FormData,
       id: Date.now()
